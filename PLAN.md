@@ -33,7 +33,7 @@ Acceptance:
 
 Implementation: `backend/app/services/semantic_search.py - DictionaryService.check_coverage() with miss recording and deduplication`
 
-Tests: `backend/tests/test_search.py - TestDictionaryService tests for canonical, alias, miss`
+Tests: `backend/tests/test_search.py - TestDictionaryService tests for canonical, alias, miss`, `backend/tests/test_search.py - test_dictionary_check_miss_is_recorded_and_deduplicated`
 
 ### profile-redesign — Redesigned candidate profile page (single-page, autosave)
 

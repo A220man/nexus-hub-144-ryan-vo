@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 from typing import List, Optional
 from pydantic import BaseModel
 
-from app.core.database import get_db
-from app.models.job import Job
+from backend.app.core.database import get_db
+from backend.app.models.job import Job
 
 router = APIRouter(prefix="/api", tags=["jobs"])
 

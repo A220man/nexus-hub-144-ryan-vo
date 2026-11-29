@@ -3,7 +3,7 @@ from sqlalchemy.dialects.sqlite import JSON as SQLiteJSON
 from datetime import datetime, timezone
 from typing import Optional, List, Dict, Any
 
-from app.core.database import Base
+from backend.app.core.database import Base
 
 
 class Job(Base):

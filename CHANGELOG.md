@@ -1,8 +1,22 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+- `POST /api/dictionary/check` now receives the DB session, so dictionary misses are actually recorded instead of silently dropped
+- Miss deduplication verified: repeated checks increment `request_count` on one pending row
+- Unified Python imports on `backend.app.*`; the mixed `app.*`/`backend.app.*` roots made `app.models.job` load twice and aborted test collection with `Table 'jobs' is already defined`
+- Corrected `uvicorn` target to `backend.app.main:app` in `backend/Dockerfile` and README
+- Corrected README backend test command (run from repo root with `PYTHONPATH=.`)
+
+### Added
+- Regression test `test_dictionary_check_miss_is_recorded_and_deduplicated` in `backend/tests/test_search.py`
 
 ## 1.6.0 — work-in-progress checkpoint
 

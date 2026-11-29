@@ -6,9 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from app.core.database import SessionLocal, engine, Base
-from app.models.job import Job
-from app.services.semantic_search import SemanticSearchService
+from backend.app.core.database import SessionLocal, engine, Base
+from backend.app.models.job import Job
+from backend.app.services.semantic_search import SemanticSearchService
 
 
 SAMPLE_JOBS = [
