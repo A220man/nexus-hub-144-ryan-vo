@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.core.config import settings
+from backend.app.core.config import settings
 
 router = APIRouter(prefix="/api", tags=["health"])
 

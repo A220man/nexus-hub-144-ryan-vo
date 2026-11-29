@@ -4,9 +4,9 @@ from typing import List, Optional, Dict, Any
 import numpy as np
 from datetime import datetime, timezone
 
-from app.core.database import get_db
-from app.models.job import Job, SearchQuery, DictionaryCoverageRequest
-from app.services.semantic_search import SemanticSearchService, DictionaryService
+from backend.app.core.database import get_db
+from backend.app.models.job import Job, SearchQuery, DictionaryCoverageRequest
+from backend.app.services.semantic_search import SemanticSearchService, DictionaryService
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/api", tags=["search"])
@@ -117,8 +117,11 @@ def search_jobs(request: SearchRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/dictionary/check", response_model=DictionaryCheckResponse)
-def check_dictionary_coverage(request: DictionaryCheckRequest):
-    result = DictionaryService.check_coverage(request.term, request.kind)
+def check_dictionary_coverage(
+    request: DictionaryCheckRequest,
+    db: Session = Depends(get_db),
+):
+    result = DictionaryService.check_coverage(request.term, request.kind, db=db)
     return DictionaryCheckResponse(
         **result,
         term=request.term,

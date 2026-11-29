@@ -1,6 +1,6 @@
 # Nexus Hub — Ryan Vo
 
-Current version: `1.7.0`.
+Current version: `1.8.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -46,7 +46,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env  # Edit if needed
 python scripts/seed.py  # Loads sample jobs + embeddings
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 ### Frontend
@@ -67,9 +67,9 @@ docker compose up --build
 
 ### Backend
 ```bash
-cd backend
-source .venv/bin/activate
-PYTHONPATH=. pytest tests/ -v
+# from the repository root so that `backend.app` resolves
+source backend/.venv/bin/activate
+PYTHONPATH=. pytest backend/tests/ -v
 ```
 
 ### Frontend

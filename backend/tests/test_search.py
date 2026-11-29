@@ -3,9 +3,9 @@ import numpy as np
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
-from app.core.database import SessionLocal, engine, Base
-from app.models.job import Job, SearchQuery, DictionaryCoverageRequest
-from app.services.semantic_search import SemanticSearchService, DictionaryService
+from backend.app.core.database import SessionLocal, engine, Base
+from backend.app.models.job import Job, SearchQuery, DictionaryCoverageRequest
+from backend.app.services.semantic_search import SemanticSearchService, DictionaryService
 
 
 @pytest.fixture(scope="module")
@@ -198,6 +198,21 @@ class TestSearchAPI:
         assert response.status_code == 200
         data = response.json()
         assert data["type"] == "miss"
+
+    def test_dictionary_check_miss_is_recorded_and_deduplicated(self, client):
+        term = "quantum knitting api"
+        first = client.post("/api/dictionary/check", json={"term": term, "kind": "skill"})
+        assert first.status_code == 200
+        assert first.json()["type"] == "miss"
+
+        second = client.post("/api/dictionary/check", json={"term": term, "kind": "skill"})
+        assert second.status_code == 200
+        assert second.json()["type"] == "miss"
+
+        pending = client.get("/api/dictionary/pending", params={"kind": "skill", "limit": 500})
+        assert pending.status_code == 200
+        entry = next(e for e in pending.json() if e["raw_term"] == term)
+        assert entry["request_count"] == 2
 
     def test_dictionary_submit_creates_entry(self, client):
         response = client.post("/api/dictionary/submit", json={"term": "rust async", "kind": "skill"})

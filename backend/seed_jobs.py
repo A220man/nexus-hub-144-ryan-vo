@@ -1,8 +1,8 @@
 import sys
 sys.path.insert(0, '.')
-from app.core.database import SessionLocal, engine, Base
-from app.models.job import Job
-from app.services.semantic_search import SemanticSearchService
+from backend.app.core.database import SessionLocal, engine, Base
+from backend.app.models.job import Job
+from backend.app.services.semantic_search import SemanticSearchService
 
 Base.metadata.create_all(bind=engine)
 db = SessionLocal()

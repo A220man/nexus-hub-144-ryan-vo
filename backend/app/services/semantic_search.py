@@ -5,7 +5,7 @@ from typing import List, Optional, Tuple, Dict, Any
 from sentence_transformers import SentenceTransformer
 import logging
 
-from app.core.config import settings
+from backend.app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -185,12 +185,12 @@ class DictionaryService:
             }
 
         # Miss — record in database with deduplication
-        from app.core.database import SessionLocal
+        from backend.app.core.database import SessionLocal
 
         request_count = 1
         if db is not None:
             try:
-                from app.models.job import DictionaryCoverageRequest
+                from backend.app.models.job import DictionaryCoverageRequest
                 existing = (
                     db.query(DictionaryCoverageRequest)
                     .filter(
