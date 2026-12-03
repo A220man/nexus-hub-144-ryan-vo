@@ -214,6 +214,24 @@ class TestSearchAPI:
         entry = next(e for e in pending.json() if e["raw_term"] == term)
         assert entry["request_count"] == 2
 
+    def test_dictionary_check_miss_dedups_across_raw_variants(self, client):
+        # Misses must dedupe on (kind, normalized_term), not raw_term, so that
+        # differently-cased/aliased raw inputs collapse to one pending row.
+        first = client.post("/api/dictionary/check", json={"term": "Rust Async", "kind": "skill"})
+        second = client.post("/api/dictionary/check", json={"term": "rust async", "kind": "skill"})
+        assert first.status_code == 200
+        assert second.status_code == 200
+        assert first.json()["type"] == "miss"
+        assert second.json()["type"] == "miss"
+        assert first.json()["recorded"] is True
+        assert second.json()["recorded"] is True
+
+        pending = client.get("/api/dictionary/pending", params={"kind": "skill", "limit": 500})
+        assert pending.status_code == 200
+        matches = [e for e in pending.json() if e["normalized_term"] == "rust async"]
+        assert len(matches) == 1
+        assert matches[0]["request_count"] >= 2
+
     def test_dictionary_submit_creates_entry(self, client):
         response = client.post("/api/dictionary/submit", json={"term": "rust async", "kind": "skill"})
         assert response.status_code == 200

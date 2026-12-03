@@ -24,7 +24,7 @@ Tests: `backend/tests/test_search.py`, `frontend/src/components/__tests__/JobCar
 
 ### dictionary-coverage — Dictionary coverage checker for skills/roles/industries
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Public /dictionary page with search input

@@ -184,18 +184,18 @@ class DictionaryService:
                 "display": normalized,
             }
 
-        # Miss — record in database with deduplication
-        from backend.app.core.database import SessionLocal
-
-        request_count = 1
+        # Miss — record in database with deduplication keyed on (kind, normalized_term),
+        # matching the unique index and the /dictionary/submit path.
+        request_count = 0
+        recorded = False
         if db is not None:
             try:
                 from backend.app.models.job import DictionaryCoverageRequest
                 existing = (
                     db.query(DictionaryCoverageRequest)
                     .filter(
-                        DictionaryCoverageRequest.raw_term == term,
                         DictionaryCoverageRequest.kind == kind,
+                        DictionaryCoverageRequest.normalized_term == normalized,
                     )
                     .first()
                 )
@@ -212,12 +212,16 @@ class DictionaryService:
                         request_count=1,
                     )
                     db.add(entry)
+                    request_count = 1
                 db.commit()
+                recorded = True
             except Exception:
                 db.rollback()
+                logger.exception("Failed to record dictionary miss for %r (%s)", term, kind)
         return {
             "type": "miss",
             "canonical": None,
             "display": None,
-            "recorded": True,
+            "recorded": recorded,
+            "request_count": request_count,
         }

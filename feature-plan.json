@@ -29,7 +29,7 @@
     {
       "id": "dictionary-coverage",
       "title": "Dictionary coverage checker for skills/roles/industries",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Public /dictionary page with search input",
         "Three result types: canonical hit, alias hit, miss",
