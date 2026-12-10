@@ -5,7 +5,7 @@ import logging
 
 from backend.app.core.config import settings
 from backend.app.core.database import engine, Base
-from backend.app.api import search, health, jobs
+from backend.app.api import search, health, jobs, profile
 from backend.app.models import job
 
 logging.basicConfig(level=logging.INFO)
@@ -36,6 +36,7 @@ app.add_middleware(
 app.include_router(search.router)
 app.include_router(health.router)
 app.include_router(jobs.router)
+app.include_router(profile.router)
 
 @app.get("/health")
 def health_check():
