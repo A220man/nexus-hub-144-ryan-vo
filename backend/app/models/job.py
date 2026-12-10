@@ -82,3 +82,36 @@ class DictionaryCoverageRequest(Base):
     __table_args__ = (
         Index("ix_dictionary_kind_normalized", "kind", "normalized_term", unique=True),
     )
+class Profile(Base):
+    __tablename__ = "profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(String(255), unique=True, index=True, nullable=False)
+    full_name = Column(String(500), nullable=True)
+    email = Column(String(255), nullable=True)
+    experience_years = Column(String(50), nullable=True)
+    education_degree = Column(String(500), nullable=True)
+    certifications = Column(Text, nullable=True)
+    resume_url = Column(String(1000), nullable=True)
+    preferred_locations = Column(JSON, nullable=True, default=list)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+
+    __table_args__ = (
+        Index("ix_profiles_user_id", "user_id"),
+    )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "id": self.id,
+            "user_id": self.user_id,
+            "full_name": self.full_name,
+            "email": self.email,
+            "experience_years": self.experience_years,
+            "education_degree": self.education_degree,
+            "certifications": self.certifications,
+            "resume_url": self.resume_url,
+            "preferred_locations": self.preferred_locations,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
