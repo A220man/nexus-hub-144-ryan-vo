@@ -14,11 +14,20 @@ export function ProfilePage() {
   }, [location.search]);
 
   // Unified autosave: debounced save on blur or interval
-  const saveForm = useCallback(() => {
-    // In a full impl this would POST to /api/profile/save
-    // For now just update the saved state
-    setSaved(true);
-  }, []);
+  const saveForm = useCallback(async () => {
+    try {
+      await fetch('/api/profile/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+      setSaved(true);
+    } catch (error) {
+      console.error('Profile autosave failed', error);
+    }
+  }, [formData]);
 
   useEffect(() => {
     const handler = saveForm;
