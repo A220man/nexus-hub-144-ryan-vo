@@ -37,12 +37,16 @@ Tests: `backend/tests/test_search.py - TestDictionaryService tests for canonical
 
 ### profile-redesign — Redesigned candidate profile page (single-page, autosave)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Single scrolling page replaces 8 tabs
 - Unified autosave across all sections
 - Profile completeness indicator at top
+
+Implementation: `frontend/src/pages/Profile.tsx - Single scrolling page with 8 sections, autosave API call, completeness indicator`
+
+Tests: `frontend/src/components/__tests__/Profile.test.tsx - Test autosave API call and completeness indicator`
 
 ### anonymous-tracking — Anonymous application process sharing with k-anonymity
 

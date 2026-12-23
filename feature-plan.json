@@ -46,14 +46,18 @@
     {
       "id": "profile-redesign",
       "title": "Redesigned candidate profile page (single-page, autosave)",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Single scrolling page replaces 8 tabs",
         "Unified autosave across all sections",
         "Profile completeness indicator at top"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "frontend/src/pages/Profile.tsx - Single scrolling page with 8 sections, autosave API call, completeness indicator"
+      ],
+      "tests": [
+        "frontend/src/components/__tests__/Profile.test.tsx - Test autosave API call and completeness indicator"
+      ]
     },
     {
       "id": "anonymous-tracking",
