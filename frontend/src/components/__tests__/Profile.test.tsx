@@ -24,7 +24,7 @@ describe('ProfilePage', () => {
     
     // Fill in some form data
     const user = userEvent.setup()
-    const nameInput = screen.getByLabel(/full name/i) || screen.getByPlaceholder('Full name')
+    const nameInput = screen.getByLabel(/full name/i)
     if (nameInput) {
       await user.type(nameInput, 'John Doe')
     }
@@ -49,5 +49,5 @@ describe('ProfilePage', () => {
     const completenessBar = screen.getByTestId('completeness-bar')
     // Initially 0% since formData is empty
     expect(screen.getByText('0%')).toBeInTheDocument()
-  })
+  }
 })
