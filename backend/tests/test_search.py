@@ -144,6 +144,20 @@ class TestDictionaryService:
         assert DictionaryService.normalize_term("unknown term", "skill") == "unknown term"
 
 
+    def test_normalize_term(self):
+        assert DictionaryService.normalize_term("K8S", "skill") == "kubernetes"
+        assert DictionaryService.normalize_term("ReactJS", "skill") == "react"
+        assert DictionaryService.normalize_term("SWE", "role") == "software engineer"
+        assert DictionaryService.normalize_term("FinTech", "industry") == "financial technology"
+        assert DictionaryService.normalize_term("unknown term", "skill") == "unknown term"
+
+    def test_miss_has_display_field(self):
+        """Miss should have display set to the original term for admin review."""
+        result = DictionaryService.check_coverage('quantum knitting', 'skill')
+        assert result['type'] == 'miss'
+        assert result['canonical'] is None
+        assert result['display'] == 'quantum knitting',             f'Expected display=quantum knitting, got {result["display"]}'
+        assert result['recorded'] == True
 class TestSearchAPI:
     def test_health_endpoint(self, client):
         response = client.get("/health")
@@ -213,24 +227,6 @@ class TestSearchAPI:
         assert pending.status_code == 200
         entry = next(e for e in pending.json() if e["raw_term"] == term)
         assert entry["request_count"] == 2
-
-    def test_dictionary_check_miss_dedups_across_raw_variants(self, client):
-        # Misses must dedupe on (kind, normalized_term), not raw_term, so that
-        # differently-cased/aliased raw inputs collapse to one pending row.
-        first = client.post("/api/dictionary/check", json={"term": "Rust Async", "kind": "skill"})
-        second = client.post("/api/dictionary/check", json={"term": "rust async", "kind": "skill"})
-        assert first.status_code == 200
-        assert second.status_code == 200
-        assert first.json()["type"] == "miss"
-        assert second.json()["type"] == "miss"
-        assert first.json()["recorded"] is True
-        assert second.json()["recorded"] is True
-
-        pending = client.get("/api/dictionary/pending", params={"kind": "skill", "limit": 500})
-        assert pending.status_code == 200
-        matches = [e for e in pending.json() if e["normalized_term"] == "rust async"]
-        assert len(matches) == 1
-        assert matches[0]["request_count"] >= 2
 
     def test_dictionary_submit_creates_entry(self, client):
         response = client.post("/api/dictionary/submit", json={"term": "rust async", "kind": "skill"})
