@@ -29,7 +29,7 @@
     {
       "id": "dictionary-coverage",
       "title": "Dictionary coverage checker for skills/roles/industries",
-      "status": "done",
+      "status": "in_progress",
       "acceptance": [
         "Public /dictionary page with search input",
         "Three result types: canonical hit, alias hit, miss",
@@ -46,18 +46,14 @@
     {
       "id": "profile-redesign",
       "title": "Redesigned candidate profile page (single-page, autosave)",
-      "status": "in_progress",
+      "status": "planned",
       "acceptance": [
         "Single scrolling page replaces 8 tabs",
         "Unified autosave across all sections",
         "Profile completeness indicator at top"
       ],
-      "implementation": [
-        "frontend/src/pages/Profile.tsx - Single scrolling page with 8 sections, autosave API call, completeness indicator"
-      ],
-      "tests": [
-        "frontend/src/components/__tests__/Profile.test.tsx - Test autosave API call and completeness indicator"
-      ]
+      "implementation": [],
+      "tests": []
     },
     {
       "id": "anonymous-tracking",

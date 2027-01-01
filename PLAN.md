@@ -24,7 +24,7 @@ Tests: `backend/tests/test_search.py`, `frontend/src/components/__tests__/JobCar
 
 ### dictionary-coverage — Dictionary coverage checker for skills/roles/industries
 
-Status: done
+Status: in_progress
 
 Acceptance:
 - Public /dictionary page with search input
@@ -37,16 +37,12 @@ Tests: `backend/tests/test_search.py - TestDictionaryService tests for canonical
 
 ### profile-redesign — Redesigned candidate profile page (single-page, autosave)
 
-Status: in_progress
+Status: planned
 
 Acceptance:
 - Single scrolling page replaces 8 tabs
 - Unified autosave across all sections
 - Profile completeness indicator at top
-
-Implementation: `frontend/src/pages/Profile.tsx - Single scrolling page with 8 sections, autosave API call, completeness indicator`
-
-Tests: `frontend/src/components/__tests__/Profile.test.tsx - Test autosave API call and completeness indicator`
 
 ### anonymous-tracking — Anonymous application process sharing with k-anonymity
 
